@@ -1,0 +1,13 @@
+# Dépendances
+node_modules/
+
+# Builds
+dist/
+out/
+
+# Scripts générés par install-debian.sh
+start.sh
+
+# Divers
+*.log
+.DS_Store
