@@ -41,7 +41,7 @@
         "Comment": "Lecteur de musique local",
         "MimeType": "audio/mpeg;audio/mp4;audio/x-flac;audio/wav;audio/ogg;"
       },
-      "icon": "assets/icon.png"
+      "icon": "build/icons"
     }
   },
   "allowScripts": {
