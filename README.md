@@ -75,10 +75,23 @@ Les données (config, cache, pochettes, cache des paroles, bornes de fenêtre) s
 ## Dév
 
 ```bash
-npm install   # installer electron
-npm start     # lancer en mode développement
-npm run dist  # construire AppImage + .deb (electron-builder)
+npm install       # installer electron
+npm start         # lancer en mode développement
+npm run dist      # construire AppImage + .deb (electron-builder)
+npm run dist:deb  # construire uniquement le paquet Debian (dist/novi_<version>_amd64.deb)
 ```
+
+## Paquet Debian (.deb)
+
+Le paquet généré installe l'application dans `/opt/novi`, le lanceur `/usr/bin/novi`, l'entrée de menu et l'icône système :
+
+```bash
+npm run dist:deb
+sudo apt install ./dist/novi_2.2.0_amd64.deb
+novi   # ou depuis le menu Applications
+```
+
+Le dossier `dist/` (artefacts de build) n'est pas versionné.
 
 ## Licence
 
