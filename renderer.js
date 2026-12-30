@@ -1095,7 +1095,8 @@ function updatePlayerUI() {
   el.btnFav.title = fav ? 'Retirer des favoris' : 'Ajouter aux favoris';
   el.btnFav.setAttribute('aria-pressed', fav ? 'true' : 'false');
   el.npFav.classList.toggle('fav', !!fav);
-  el.npFav.querySelector('svg').setAttribute('fill', fav ? 'currentColor' : 'none');
+  el.npFav.title = fav ? 'Retirer des favoris' : 'Ajouter aux favoris';
+  el.npFav.setAttribute('aria-pressed', fav ? 'true' : 'false');
 
   // Bouton lecture
   const playIcon = state.playing ? ICONS.pause : ICONS.play;
@@ -1129,7 +1130,14 @@ function updatePlayerUI() {
   const volPct = Math.round((state.muted ? 0 : state.volume) * 100);
   el.volume.value = volPct;
   el.volume.style.setProperty('--p', volPct + '%');
-  el.btnMute.classList.toggle('active', state.muted || state.volume === 0);
+  const muted = state.muted || state.volume === 0;
+  el.btnMute.classList.toggle('active', muted);
+  el.btnMute.title = muted ? 'Rétablir le son' : 'Couper le son';
+  const muteState = muted ? 'off' : 'on';
+  if (el.btnMute.dataset.muteState !== muteState) {
+    el.btnMute.dataset.muteState = muteState;
+    el.btnMute.innerHTML = muted ? ICONS.volumeOff : ICONS.volume;
+  }
 
   // Progression
   if (!t) {

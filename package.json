@@ -1,7 +1,7 @@
 {
   "name": "novi",
   "productName": "novi",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "description": "Lecteur de musique local — style Apple Music, liquid glass, pour Debian/Linux",
   "main": "main.js",
   "scripts": {

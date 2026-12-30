@@ -6,9 +6,12 @@
 
 <p align="center">Lecteur de musique local pour Debian / Linux, inspiré d'<strong>Apple Music</strong> : verre dépoli (liquid glass), thème dynamique tiré des pochettes, AutoMix et paroles synchronisées.</p>
 
-## Logo
+## Charte graphique
 
-Le logo de novi (`assets/icon.svg`, décliné en `assets/icon.png` 1024×1024) est une tuile dégradée corail → rouge signature → magenta portant un monogramme blanc : un **« n » arrondi** suivi d'un **égaliseur à trois barres**. Le même monogramme sert de marque dans la barre latérale de l'application (il prend la couleur du thème du morceau en cours).
+- **Logo** : un **N angulaire** en deux facettes, tracé à 45° (référence monochrome blanche sur encre). Il est posé en blanc sur une tuile dégradée corail → rouge signature (`#fa2d48`) → magenta avec reflet en biseau (`assets/icon.svg`, décliné en `assets/icon.png` 1024×1024). Le même monogramme sert de marque dans la barre latérale ; la tuile prend la couleur du thème du morceau en cours.
+- **Icônes « facettes »** : jeu d'icônes dessiné sur une grille de 24 px, contours géométriques (1,8 px, angles doux) associés à un aplat translucide (`currentColor` à 10–28 %) qui rappelle les deux facettes du N. Les icônes sont centralisées dans `icons.js` et injectées dans le HTML via `data-icon="…"`.
+- **Palette** : base encre `#060608`, texte clair `#f6f5f8`, accent signature `#fa2d48` — le thème dynamique remplace ces teintes selon la pochette en cours.
+- **Typographie** : Sora (titres, chiffres) et Manrope (texte), sous-ensemble latin local.
 
 Lit vos fichiers locaux : MP3, M4A, AAC, FLAC, WAV, OGG, OPUS, WMA, AIFF.
 
@@ -18,7 +21,7 @@ Lit vos fichiers locaux : MP3, M4A, AAC, FLAC, WAV, OGG, OPUS, WMA, AIFF.
 - **Vues** : Écouter (accueil), Chansons, Albums, Artistes, Favoris, Playlists, Recherche instantanée, Réglages.
 - **Pages détail** : album (pistes dans l'ordre), artiste (albums + chansons), playlist.
 - **Playlists** : création, renommage, suppression, ajout / retrait de morceaux depuis le menu `⋯`.
-- **Favoris** : cœur sur chaque morceau et dans le lecteur.
+- **Favoris** : cœur sur chaque morceau et dans le lecteur (icône pleine quand le morceau est aimé).
 - **Lecteur** : lecture / pause, précédent / suivant, aléatoire, répétition (tout / un titre), volume, barre de progression, mute.
 - **AutoMix** : fondu enchaîné entre les morceaux (2, 4, 6 ou 8 s), comme Apple Music et Spotify. Le morceau suivant est préchargé sur une seconde platine et démarre en douceur avant la fin du précédent (fondu d'égal puissance, sans coupure). Activable depuis le lecteur ou les Réglages.
 - **Paroles** : récupérées localement (tag `LYRICS`/`USLT` ou fichier `.lrc` à côté du morceau), sinon en ligne via [LRCLIB](https://lrclib.net) (cache local). Panneau défilant dans **Lecture en cours**, paroles synchronisées mises en surbrillance, clic sur une ligne pour s'y rendre.
@@ -64,7 +67,8 @@ L'application apparaît ensuite dans votre menu d'applications sous le nom **nov
 | `library.js` | Scan récursif, extraction des métadonnées, pochettes 768 px, paroles locales (tags + `.lrc`), cache |
 | `preload.js` | Pont sécurisé `window.novi` (`fetchLyrics` inclus) |
 | `index.html` / `style.css` | Structure et design liquid glass, thème dynamique, responsive |
-| `icons.js` / `views.js` / `renderer.js` | Icônes, rendu des vues, état, double platine AutoMix, paroles |
+| `icons.js` | Jeu d'icônes « facettes » (`ICONS`), hydratation `data-icon`, utilitaires de formatage |
+| `views.js` / `renderer.js` | Rendu des vues, état, double platine AutoMix, paroles |
 
 Les données (config, cache, pochettes, cache des paroles, bornes de fenêtre) sont stockées dans `~/.config/novi/` ; favoris, playlists, volume et AutoMix dans le `localStorage` de l'application.
 

@@ -397,7 +397,7 @@ function viewSettings(state) {
         <div class="settings-row">
           <div>
             <div class="settings-label">À propos</div>
-            <div class="settings-hint">novi 2.1 · lecteur de musique local pour Linux</div>
+            <div class="settings-hint">novi 2.2 · lecteur de musique local pour Linux</div>
           </div>
         </div>
       </div>
