@@ -83,7 +83,7 @@ npm run dist:deb  # construire uniquement le paquet Debian (dist/novi_<version>_
 
 ## Paquet Debian (.deb)
 
-Le paquet généré installe l'application dans `/opt/novi`, le lanceur `/usr/bin/novi`, l'entrée de menu et l'icône système :
+Le paquet généré installe l'application dans `/opt/novi`, le lanceur `/usr/bin/novi`, l'entrée de menu et l'icône système dans toutes les tailles hicolor standard (`build/icons/16x16.png` → `512x512.png`, générées depuis `assets/icon.png`) :
 
 ```bash
 npm run dist:deb
